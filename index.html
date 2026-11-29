@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DAA Lab - 27 Python Programs</title>
+<style>
+body{font-family:Arial,sans-serif;max-width:980px;margin:24px auto;padding:0 14px;background:#f5f6f8;color:#222}
+h1{margin-bottom:8px} .top{position:sticky;top:0;background:#f5f6f8;padding:10px 0;z-index:2}
+input{padding:12px;width:min(95%,500px);font-size:16px;border:1px solid #bbb;border-radius:8px}
+section{background:white;border:1px solid #ddd;border-radius:10px;padding:16px;margin:18px 0}
+pre{background:#161b22;color:#f2f2f2;padding:14px;border-radius:8px;overflow:auto;font-size:14px}
+button{padding:8px 12px;margin:8px 0;cursor:pointer;border-radius:7px;border:1px solid #999}
+p{color:#555}.note{background:#fff3cd;padding:10px;border-radius:8px}
+</style></head><body>
+<h1>DAA Lab: 27 Python Programs</h1>
+<p class="note">Standalone offline reference. Use only where exam rules permit. Some programs assume standard input formats noted in descriptions.</p>
+<div class="top"><input id="search" placeholder="Search program name..." oninput="filterPrograms()"></div>
+
+<section class="program" id="1. Linear Search">
+<h2>1. Linear Search</h2><p>Check each item until the key is found.</p>
+<button onclick="copyCode(this)">Copy code</button>
+<pre><code>arr = list(map(int, input(&quot;Enter elements: &quot;).split()))
+key = int(input(&quot;Enter element to search: &quot;))
+for i in range(len(arr)):
+    if arr[i] == key:
+        print(&quot;Found at position&quot;, i + 1)
+        break
+else:
+    print(&quot;Not found&quot;)</code></pre>
+</section>
+<section class="program" id="2. Binary Search">
+<h2>2. Binary Search</h2><p>Works on a sorted list.</p>
+<button onclick="copyCode(this)">Copy code</button>
+<pre><code>arr = list(map(int, input(&quot;Enter sorted elements: &quot;).split()))
+key = int(input(&quot;Enter element: &quot;))
+low, high = 0, len(arr) - 1
+while low &lt;= high:
+    mid = (low + high) // 2
+    if arr[mid] == key:
+        print(&quot;Found at position&quot;, mid + 1)
+        break
+    elif arr[mid] &lt; key:
+        low = mid + 1
+    else:
+        high = mid - 1
+else:
+    print(&quot;Not found&quot;)</code></pre>
+</section>
+<section class="program" id="3. Bubble Sort">
+<h2>3. Bubble Sort</h2><p>Swap adjacent elements when out of order.</p>
+<button onclick="copyCode(this)">Copy code</button>
+<pre><code>arr = list(map(int, input(&quot;Enter elements: &quot;).split()))
+n = len(arr)
+for i in range(n):
+    for j in range(n - i - 1):
+        if arr[j] &gt; arr[j + 1]:
+            arr[j], arr[j + 1] = arr[j + 1], arr[j]
+print(&quot;Sorted:&quot;, arr)</code></pre>
+</section>
+<section class="program" id="4. Selection Sort">
+<h2>4. Selection Sort</h2><p>Find the minimum in the unsorted part and place it.</p>
+<button onclick="copyCode(this)">Copy code</button>
+<pre><code>arr = list(map(int, input(&quot;Enter elements: &quot;).split()))
+n = len(arr)
+for i in range(n):
+    min_index = i
+    for j in range(i + 1, n):
+        if arr[j] &lt; arr[min_index]:
+            min_index = j
+    arr[i], arr[min_index] = arr[min_index], arr[i]
+print(&quot;Sorted:&quot;, arr)</code></pre>
+</section>
+<section class="program" id="5. Insertion Sort">
+<h2>5. Insertion Sort</h2><p>Insert each element into its correct place.</p>
+<button onclick="copyCode(this)">Copy code</button>
+<pre><code>arr = list(map(int, input(&quot;Enter elements: &quot;).split()))
+for i in range(1, len(arr)):
+    key = arr[i]
+    j = i - 1
+    while j &gt;= 0 and arr[j] &gt; key:
+        arr[j + 1] = arr[j]
+        j -= 1
+    arr[j + 1] = key
+print(&quot;Sorted:&quot;, arr)</code></pre>
+</section>
+<section class="program" id="6. Radix Sort">
+<h2>6. Radix Sort</h2><p>Sort digits from rightmost to leftmost using counting sort.</p>
+<button onclick="copyCode(this)">Copy code</button>
+<pre><code>def counting_sort(arr, exp):
+    output = [0] * len(arr)
+    count = [0] * 10
+    for x in arr:
+        count[(x // exp) % 10] += 1
+    for i in range(1, 10):
+        count[i] += count[i - 1]
+    for x in reversed(arr):
+        d = (x // exp) % 10
+        output[count[d] - 1] = x
+        count[d] -= 1
+    return output
+arr = list(map(int, input(&quot;Enter non-negative integers: &quot;).split()))
+exp = 1
+if arr:
+    maximum = max(arr)
+    while maximum // exp &gt; 0:
+        arr = counting_sort(arr, exp)
+        exp *= 10
+print(&quot;Sorted:&quot;, arr)</code></pre>
+</section>
+<section class="program" id="7. Bucket Sort">
+<h2>7. Bucket Sort</h2><p>Put values into buckets, sort buckets and combine.</p>
+<button onclick="copyCode(this)">Copy code</button>
+<pre><code>arr = list(map(float, input(&quot;Enter numbers from 0 to 1: &quot;).split()))
+n = len(arr)
+buckets = [[] for _ in range(n)]
+for x in arr:
+    index = min(int(x * n), n - 1)
+    buckets[index].append(x)
+for b in buckets:
+    b.sort()
+result = []
+for b in buckets:
+    result.extend(b)
+print(&quot;Sorted:&quot;, result)</code></pre>
+</section>
+<section class="program" id="8. Quick Sort">
+<h2>8. Quick Sort</h2><p>Partition around a pivot and recursively sort.</p>
+<button onclick="copyCode(this)">Copy code</button>
+<pre><code>def quick_sort(a):
+    if len(a) &lt;= 1:
+        return a
+    pivot = a[len(a) // 2]
+    left = [x for x in a if x &lt; pivot]
+    equal = [x for x in a if x == pivot]
+    right = [x for x in a if x &gt; pivot]
+    return quick_sort(left) + equal + quick_sort(right)
+arr = list(map(int, input(&quot;Enter elements: &quot;).split()))
+print(&quot;Sorted:&quot;, quick_sort(arr))</code></pre>
+</section>
+<section class="program" id="9. Merge Sort">
+<h2>9. Merge Sort</h2><p>Split, recursively sort and merge.</p>
+<button onclick="copyCode(this)">Copy code</button>
+<pre><code>def merge_sort(a):
+    if len(a) &lt;= 1:
+        return a
+    mid = len(a) // 2
+    left = merge_sort(a[:mid])
+    right = merge_sort(a[mid:])
+    result = []
+    i = j = 0
+    while i &lt; len(left) and j &lt; len(right):
+        if left[i] &lt;= right[j]:
+            result.append(left[i]); i += 1
+        else:
+            result.append(right[j]); j += 1
+    result.extend(left[i:])
+    result.extend(right[j:])
+    return result
+arr = list(map(int, input(&quot;Enter elements: &quot;).split()))
+print(&quot;Sorted:&quot;, merge_sort(arr))</code></pre>
+</section>
+<section class="program" id="10. Recursive Fibonacci">
+<h2>10. Recursive Fibonacci</h2><p>Calculate Fibonacci values using recursion.</p>
+<button onclick="copyCode(this)">Copy code</button>
+<pre><code>def fib(n):
+    if n &lt;= 1:
+        return n
+    return fib(n - 1) + fib(n - 2)
+n = int(input(&quot;Enter n: &quot;))
+for i in range(n):
+    print(fib(i), end=&quot; &quot;)</code></pre>
+</section>
+<section class="program" id="11. Fibonacci DP">
+<h2>11. Fibonacci DP</h2><p>Store earlier Fibonacci values in a list.</p>
+<button onclick="copyCode(this)">Copy code</button>
+<pre><code>n = int(input(&quot;Enter n: &quot;))
+dp = [0] * n
+if n &gt; 1:
+    dp[1] = 1
+for i in range(2, n):
+    dp[i] = dp[i - 1] + dp[i - 2]
+print(dp)</code></pre>
+</section>
+<section class="program" id="12. Matrix Chain Multiplication">
+<h2>12. Matrix Chain Multiplication</h2><p>Use DP to find the minimum multiplication cost.</p>
+<button onclick="copyCode(this)">Copy code</button>
+<pre><code>p = list(map(int, input(&quot;Enter dimensions: &quot;).split()))
+n = len(p) - 1
+dp = [[0] * n for _ in range(n)]
+for length in range(2, n + 1):
+    for i in range(n - length + 1):
+        j = i + length - 1
+        dp[i][j] = float(&quot;inf&quot;)
+        for k in range(i, j):
+            cost = dp[i][k] + dp[k + 1][j] + p[i] * p[k + 1] * p[j + 1]
+            dp[i][j] = min(dp[i][j], cost)
+print(&quot;Minimum cost:&quot;, dp[0][n - 1])</code></pre>
+</section>
+<section class="program" id="13. 0/1 Knapsack">
+<h2>13. 0/1 Knapsack</h2><p>DP chooses items without exceeding capacity.</p>
+<button onclick="copyCode(this)">Copy code</button>
+<pre><code>n = int(input(&quot;Number of items: &quot;))
+wt = list(map(int, input(&quot;Weights: &quot;).split()))
+val = list(map(int, input(&quot;Values: &quot;).split()))
+W = int(input(&quot;Capacity: &quot;))
+dp = [[0] * (W + 1) for _ in range(n + 1)]
+for i in range(1, n + 1):
+    for w in range(W + 1):
+        dp[i][w] = dp[i - 1][w]
+        if wt[i - 1] &lt;= w:
+            dp[i][w] = max(dp[i][w], val[i - 1] + dp[i - 1][w - wt[i - 1]])
+print(&quot;Maximum value:&quot;, dp[n][W])</code></pre>
+</section>
+<section class="program" id="14. LCS">
+<h2>14. LCS</h2><p>Find the longest common subsequence length using DP.</p>
+<button onclick="copyCode(this)">Copy code</button>
+<pre><code>a = input(&quot;First string: &quot;)
+b = input(&quot;Second string: &quot;)
+dp = [[0] * (len(b) + 1) for _ in range(len(a) + 1)]
+for i in range(1, len(a) + 1):
+    for j in range(1, len(b) + 1):
+        if a[i - 1] == b[j - 1]:
+            dp[i][j] = dp[i - 1][j - 1] + 1
+        else:
+            dp[i][j] = max(dp[i - 1][j], dp[i][j - 1])
+print(&quot;LCS length:&quot;, dp[len(a)][len(b)])</code></pre>
+</section>
+<section class="program" id="15. Fractional Knapsack">
+<h2>15. Fractional Knapsack</h2><p>Take fractions of items using value/weight ratio.</p>
+<button onclick="copyCode(this)">Copy code</button>
+<pre><code>n = int(input(&quot;Number of items: &quot;))
+wt = list(map(float, input(&quot;Weights: &quot;).split()))
+val = list(map(float, input(&quot;Values: &quot;).split()))
+W = float(input(&quot;Capacity: &quot;))
+items = sorted(zip(val, wt), key=lambda x: x[0] / x[1], reverse=True)
+total = 0
+for v, w in items:
+    if W &lt;= 0:
+        break
+    take = min(w, W)
+    total += take * (v / w)
+    W -= take
+print(&quot;Maximum value:&quot;, total)</code></pre>
+</section>
+<section class="program" id="16. Job Sequencing">
+<h2>16. Job Sequencing</h2><p>Greedy schedules jobs by profit in available deadline slots.</p>
+<button onclick="copyCode(this)">Copy code</button>
+<pre><code>n = int(input(&quot;Number of jobs: &quot;))
+jobs = []
+for i in range(n):
+    d, p = map(int, input(&quot;Deadline and profit: &quot;).split())
+    jobs.append((d, p, i + 1))
+jobs.sort(key=lambda x: x[1], reverse=True)
+slots = [0] * max((j[0] for j in jobs), default=0)
+profit = 0
+for d, p, name in jobs:
+    for s in range(min(d, len(slots)) - 1, -1, -1):
+        if slots[s] == 0:
+            slots[s] = name
+            profit += p
+            break
+print(&quot;Jobs:&quot;, slots)
+print(&quot;Profit:&quot;, profit)</code></pre>
+</section>
+<section class="program" id="17. Huffman Coding (simplified tree)">
+<h2>17. Huffman Coding (simplified tree)</h2><p>Repeatedly combine two lowest frequencies (tree structure demo).</p>
+<button onclick="copyCode(this)">Copy code</button>
+<pre><code>freq = list(map(int, input(&quot;Enter frequencies: &quot;).split()))
+nodes = [(f, str(i)) for i, f in enumerate(freq)]
+while len(nodes) &gt; 1:
+    nodes.sort()
+    a = nodes.pop(0)
+    b = nodes.pop(0)
+    nodes.append((a[0] + b[0], &quot;(&quot; + a[1] + b[1] + &quot;)&quot;))
+print(&quot;Tree:&quot;, nodes[0][1])</code></pre>
+</section>
+<section class="program" id="18. N-Queens">
+<h2>18. N-Queens</h2><p>Backtrack and place queens so they don&#x27;t attack.</p>
+<button onclick="copyCode(this)">Copy code</button>
+<pre><code>n = int(input(&quot;Enter n: &quot;))
+board = [-1] * n
+def safe(row, col):
+    for r in range(row):
+        if board[r] == col or abs(board[r] - col) == abs(r - row):
+            return False
+    return True
+def solve(row):
+    if row == n:
+        return True
+    for col in range(n):
+        if safe(row, col):
+            board[row] = col
+            if solve(row + 1):
+                return True
+    board[row] = -1
+    return False
+if solve(0):
+    for col in board:
+        print(&quot;.&quot; * col + &quot;Q&quot; + &quot;.&quot; * (n - col - 1))
+else:
+    print(&quot;No solution&quot;)</code></pre>
+</section>
+<section class="program" id="19. TSP (brute-force permutation)">
+<h2>19. TSP (brute-force permutation)</h2><p>Try tours of every city order and select the cheapest.</p>
+<button onclick="copyCode(this)">Copy code</button>
+<pre><code>from itertools import permutations
+n = int(input(&quot;Number of cities: &quot;))
+cost = [list(map(int, input().split())) for _ in range(n)]
+best = float(&quot;inf&quot;)
+best_path = None
+for p in permutations(range(1, n)):
+    path = (0,) + p + (0,)
+    total = sum(cost[path[i]][path[i + 1]] for i in range(n))
+    if total &lt; best:
+        best, best_path = total, path
+print(&quot;Cost:&quot;, best)
+print(&quot;Path:&quot;, best_path)</code></pre>
+</section>
+<section class="program" id="20. BFS">
+<h2>20. BFS</h2><p>Explore graph level by level using a queue.</p>
+<button onclick="copyCode(this)">Copy code</button>
+<pre><code>g = {}
+n = int(input(&quot;Number of vertices: &quot;))
+for i in range(n):
+    g[i] = list(map(int, input(&quot;Neighbors of &quot; + str(i) + &quot;: &quot;).split()))
+start = int(input(&quot;Start: &quot;))
+q = [start]
+visited = [start]
+while q:
+    v = q.pop(0)
+    print(v, end=&quot; &quot;)
+    for u in g[v]:
+        if u not in visited:
+            visited.append(u)
+            q.append(u)</code></pre>
+</section>
+<section class="program" id="21. DFS">
+<h2>21. DFS</h2><p>Explore a graph deeply using recursion.</p>
+<button onclick="copyCode(this)">Copy code</button>
+<pre><code>g = {}
+n = int(input(&quot;Number of vertices: &quot;))
+for i in range(n):
+    g[i] = list(map(int, input(&quot;Neighbors of &quot; + str(i) + &quot;: &quot;).split()))
+visited = []
+def dfs(v):
+    if v not in visited:
+        visited.append(v)
+        print(v, end=&quot; &quot;)
+        for u in g[v]:
+            dfs(u)
+dfs(int(input(&quot;Start: &quot;)))</code></pre>
+</section>
+<section class="program" id="22. Assignment Problem (brute force)">
+<h2>22. Assignment Problem (brute force)</h2><p>Try every assignment and choose the minimum total cost.</p>
+<button onclick="copyCode(this)">Copy code</button>
+<pre><code>from itertools import permutations
+n = int(input(&quot;Number of workers: &quot;))
+cost = [list(map(int, input().split())) for _ in range(n)]
+best = float(&quot;inf&quot;)
+best_assign = None
+for p in permutations(range(n)):
+    total = sum(cost[i][p[i]] for i in range(n))
+    if total &lt; best:
+        best, best_assign = total, p
+print(&quot;Minimum cost:&quot;, best)
+print(&quot;Assignment:&quot;, best_assign)</code></pre>
+</section>
+<section class="program" id="23. Dijkstra">
+<h2>23. Dijkstra</h2><p>Shortest paths from a source for non-negative weights.</p>
+<button onclick="copyCode(this)">Copy code</button>
+<pre><code>n = int(input(&quot;Vertices: &quot;))
+g = [list(map(int, input().split())) for _ in range(n)]
+src = int(input(&quot;Source: &quot;))
+dist = [float(&quot;inf&quot;)] * n
+dist[src] = 0
+visited = [False] * n
+for _ in range(n):
+    u = -1
+    for i in range(n):
+        if not visited[i] and (u == -1 or dist[i] &lt; dist[u]):
+            u = i
+    if u == -1 or dist[u] == float(&quot;inf&quot;):
+        break
+    visited[u] = True
+    for v in range(n):
+        if g[u][v] &gt; 0 and dist[u] + g[u][v] &lt; dist[v]:
+            dist[v] = dist[u] + g[u][v]
+print(&quot;Distances:&quot;, dist)</code></pre>
+</section>
+<section class="program" id="24. Floyd-Warshall">
+<h2>24. Floyd-Warshall</h2><p>Compute shortest distances between every pair.</p>
+<button onclick="copyCode(this)">Copy code</button>
+<pre><code>n = int(input(&quot;Vertices: &quot;))
+d = [list(map(int, input().split())) for _ in range(n)]
+for k in range(n):
+    for i in range(n):
+        for j in range(n):
+            if d[i][k] + d[k][j] &lt; d[i][j]:
+                d[i][j] = d[i][k] + d[k][j]
+for row in d:
+    print(row)</code></pre>
+</section>
+<section class="program" id="25. Bellman-Ford">
+<h2>25. Bellman-Ford</h2><p>Relax edges repeatedly; detect a negative cycle.</p>
+<button onclick="copyCode(this)">Copy code</button>
+<pre><code>n = int(input(&quot;Vertices: &quot;))
+m = int(input(&quot;Edges: &quot;))
+edges = []
+for _ in range(m):
+    u, v, w = map(int, input(&quot;u v weight: &quot;).split())
+    edges.append((u, v, w))
+src = int(input(&quot;Source: &quot;))
+dist = [float(&quot;inf&quot;)] * n
+dist[src] = 0
+for _ in range(n - 1):
+    for u, v, w in edges:
+        if dist[u] != float(&quot;inf&quot;) and dist[u] + w &lt; dist[v]:
+            dist[v] = dist[u] + w
+negative = any(dist[u] != float(&quot;inf&quot;) and dist[u] + w &lt; dist[v] for u, v, w in edges)
+print(&quot;Negative cycle&quot; if negative else dist)</code></pre>
+</section>
+<section class="program" id="26. Prim&#x27;s MST">
+<h2>26. Prim&#x27;s MST</h2><p>Add the cheapest edge connecting the tree to a new vertex.</p>
+<button onclick="copyCode(this)">Copy code</button>
+<pre><code>n = int(input(&quot;Vertices: &quot;))
+g = [list(map(int, input().split())) for _ in range(n)]
+selected = [False] * n
+selected[0] = True
+total = 0
+for _ in range(n - 1):
+    best = float(&quot;inf&quot;)
+    u = v = -1
+    for i in range(n):
+        if selected[i]:
+            for j in range(n):
+                if not selected[j] and g[i][j] &gt; 0 and g[i][j] &lt; best:
+                    best, u, v = g[i][j], i, j
+    if v == -1:
+        print(&quot;Graph not connected&quot;)
+        break
+    selected[v] = True
+    total += best
+    print(u, &quot;-&quot;, v, &quot;:&quot;, best)
+print(&quot;Total:&quot;, total)</code></pre>
+</section>
+<section class="program" id="27. Kruskal&#x27;s MST">
+<h2>27. Kruskal&#x27;s MST</h2><p>Sort edges and add only those that don&#x27;t form a cycle.</p>
+<button onclick="copyCode(this)">Copy code</button>
+<pre><code>n = int(input(&quot;Vertices: &quot;))
+m = int(input(&quot;Edges: &quot;))
+edges = []
+for _ in range(m):
+    u, v, w = map(int, input(&quot;u v weight: &quot;).split())
+    edges.append((w, u, v))
+edges.sort()
+parent = list(range(n))
+def find(x):
+    if parent[x] != x:
+        parent[x] = find(parent[x])
+    return parent[x]
+total = 0
+count = 0
+for w, u, v in edges:
+    a, b = find(u), find(v)
+    if a != b:
+        parent[a] = b
+        total += w
+        count += 1
+        print(u, &quot;-&quot;, v, &quot;:&quot;, w)
+        if count == n - 1:
+            break
+print(&quot;Total:&quot;, total)</code></pre>
+</section>
+<script>
+function copyCode(btn){
+ const text=btn.nextElementSibling.innerText;
+ if(navigator.clipboard && location.protocol!=='file:'){navigator.clipboard.writeText(text).then(()=>btn.innerText='Copied!');}
+ else {const ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');btn.innerText='Copied!'}catch(e){btn.innerText='Select code manually'}ta.remove();}
+ setTimeout(()=>btn.innerText='Copy code',1500);
+}
+function filterPrograms(){
+ const q=document.getElementById('search').value.toLowerCase();
+ document.querySelectorAll('.program').forEach(s=>s.style.display=s.innerText.toLowerCase().includes(q)?'':'none');
+}
+</script></body></html>
